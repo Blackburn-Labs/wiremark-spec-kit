@@ -1,0 +1,4 @@
+# Not installed into projects (used by --dev and source-archive installs).
+.github/
+.gitignore
+.git/

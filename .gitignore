@@ -1,0 +1,8 @@
+# Local configuration overrides
+*-config.local.yml
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

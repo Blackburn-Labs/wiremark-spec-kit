@@ -1,0 +1,33 @@
+# Wiremark extension configuration
+# Copy to .specify/extensions/wiremark/wiremark-config.yml to customize.
+# Every setting is optional; the defaults below apply when it is left out.
+
+wireframes:
+  # Heading of the spec.md section that holds the wireframes.
+  heading: "Wireframes"
+
+  # Screen size for new wireframes: auto | mobile | portrait | landscape
+  # "auto" lets the agent pick per screen from what the spec describes
+  # (no preset = a desktop-sized frame).
+  preset: "auto"
+
+render:
+  # Where SVG previews are written. {feature} is the feature directory
+  # name, e.g. "001-user-auth". The previews are derived from spec.md:
+  # commit them if you want images in pull requests, or gitignore them.
+  #   screen.01.<id>.svg, screen.02.<id>.svg ...  one per screen
+  #   screens.flow.svg                            all screens as a flow chart
+  #   screens.flow.<name>.svg                     one per "### <Name> flow"
+  out_dir: "specs/{feature}/wireframes"
+
+  # Color palette for previews: light | dark
+  theme: "light"
+
+  # Draw the flow chart(s) showing which screen leads to which.
+  flow: true
+
+  # Flow chart direction: LR (left to right) | TD (top down)
+  flow_direction: "LR"
+
+# To stop wireframes being sketched or checked automatically, set
+# `enabled: false` on the wiremark hooks in .specify/extensions.yml.

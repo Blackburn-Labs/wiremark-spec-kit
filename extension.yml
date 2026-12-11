@@ -1,0 +1,86 @@
+schema_version: "1.0"
+
+extension:
+  id: "wiremark"
+  name: "Wiremark Wireframes"
+  version: "0.1.0"
+  description: "Low-fidelity UI wireframes written as text inside spec.md: versioned in git, diffable in PRs, and read by /speckit.plan, /speckit.tasks and /speckit.implement."
+  category: "docs"
+  effect: "read-write"
+  author: "Blackburn Labs"
+  repository: "https://github.com/Blackburn-Labs/wiremark-spec-kit"
+  license: "MIT"
+  homepage: "https://wiremark.dev"
+
+requires:
+  speckit_version: ">=1.0.0"
+  tools:
+    - name: "node"
+      version: ">=18"
+      required: false
+
+provides:
+  commands:
+    - name: "speckit.wiremark.generate"
+      file: "commands/generate.md"
+      description: "Write wiremark wireframes for the feature's screens into spec.md, or update them after the spec changes"
+      resources:
+        - scripts/render.mjs
+
+    - name: "speckit.wiremark.check"
+      file: "commands/check.md"
+      description: "Quick pre-planning check that the wireframes are valid and cover the spec"
+      resources:
+        - scripts/render.mjs
+
+    - name: "speckit.wiremark.review"
+      file: "commands/review.md"
+      description: "Full review of the wireframes against the spec, with a git diff summary and sign-off"
+      resources:
+        - scripts/render.mjs
+
+    - name: "speckit.wiremark.render"
+      file: "commands/render.md"
+      description: "Render the wireframes in spec.md to SVG previews and flow charts"
+      resources:
+        - scripts/render.mjs
+
+  config:
+    - name: "wiremark-config.yml"
+      template: "config-template.yml"
+      description: "Wiremark extension configuration (section heading, screen size, preview output, flow charts)"
+      required: false
+
+hooks:
+  after_specify:
+    command: "speckit.wiremark.generate"
+    optional: false
+    description: "Sketch the feature's screens into spec.md (skipped for features without a UI)"
+
+  after_clarify:
+    command: "speckit.wiremark.generate"
+    optional: false
+    description: "Update the wireframes to match the clarified spec, changing only the affected screens"
+
+  before_plan:
+    command: "speckit.wiremark.check"
+    optional: false
+    description: "Check the wireframes are valid and match the spec before planning"
+
+tags:
+  - "wireframe"
+  - "mockup"
+  - "ui"
+  - "design"
+  - "markdown"
+  - "diagrams-as-code"
+
+defaults:
+  wireframes:
+    heading: "Wireframes"
+    preset: "auto"
+  render:
+    out_dir: "specs/{feature}/wireframes"
+    theme: "light"
+    flow: true
+    flow_direction: "LR"
