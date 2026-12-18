@@ -50,7 +50,7 @@ Compare the wireframes with the rest of the spec:
 | Story coverage | A user story with a visible UI has no screen |
 | Requirement coverage | A functional requirement about something the user sees or does appears on no screen |
 | Invented scope | A screen shows a field, action or screen the spec never mentions |
-| Navigation | A `to=#id` points at no frame; a flow in the acceptance scenarios has no matching `to=` link; a screen nothing links to (other than the entry screen) |
+| Navigation | Any target in `to=` or `href=` (including every comma-separated target) points at no frame; a flow in the acceptance scenarios has no matching `to=` link; a screen nothing links to (other than the entry screen) |
 | Wording | Labels contradict the spec's terms (e.g. "Username" where the spec says email) |
 | Open questions | A `[NEEDS CLARIFICATION]` near the wireframes is still unresolved |
 | Dead ends | A screen with no way onward or back, unless the spec intends it |

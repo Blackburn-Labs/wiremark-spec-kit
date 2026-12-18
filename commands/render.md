@@ -41,14 +41,15 @@ to validate without writing files.
    Add `--no-flow` when `render.flow` is false. Use `--check` instead of
    `--out-dir` when the user asked only to validate. The script uses a
    `wiremark` CLI on the PATH, or falls back to `npx --yes @wiremark/cli`; it
-   needs Node.js 18+.
+   needs Node.js 18+. Use CLI 0.3.0+ for branching navigation and nested
+   `TableCell` content; upgrade an older globally installed CLI first.
 
 4. **Report** the files it printed:
 
    - `screen.01.<id>.svg`, `screen.02.<id>.svg`, ... one per screen, numbered
      in the order the spec lists them.
    - `screens.flow.svg`: every screen as one flow chart, with arrows for the
-     `to=#id` links. When the wireframes section has `### <Name> flow`
+     `to=` / `href=` links, including every comma-separated destination. When the wireframes section has `### <Name> flow`
      subheadings, there is one chart per flow instead:
      `screens.flow.<name>.svg`. A screen shared between flows (such as
      sign-in) appears in each flow that links to it.

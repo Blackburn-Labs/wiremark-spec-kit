@@ -45,7 +45,9 @@ Each `error` line (`spec.md:<line>: #<id>: ...`) is a blocking finding.
 Blocking findings:
 
 - A user story that describes something the user sees or does has no screen.
-- A `to=#id` points at a frame that does not exist.
+- Any destination in `to=` or `href=` points at a frame that does not exist.
+  Check every comma-separated target, including later targets in
+  `to=#members,#admins`; targets may also omit the `#` prefix.
 
 Non-blocking notes (mention, do not stop):
 
