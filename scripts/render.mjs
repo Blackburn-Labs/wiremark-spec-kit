@@ -125,8 +125,20 @@ function analyze(block) {
       if (id) block.frames.push(id[1]);
       if (!/\bvisible=false\b/.test(text)) allHidden = false;
     }
-    for (const m of text.matchAll(/\b(?:to|href)=#([A-Za-z0-9_-]+)/g)) block.links.add(m[1]);
-    for (const m of text.matchAll(/\bbackground=#([A-Za-z0-9_-]+)/g)) block.backgrounds.add(m[1]);
+    // Keep quoted labels together and stop at real comments, so drawn text
+    // such as "Go to=#example" cannot add a screen to a flow.
+    const tokens = text.match(/\/\/.*|(?:[^\s"/]|\/(?!\/)|"[^"]*")+/g) || [];
+    for (const token of tokens) {
+      if (token.startsWith('//')) break;
+      const ref = /^(to|href|background)=(?:"([^"]*)"|([^\s"]+))$/.exec(token);
+      if (!ref) continue;
+      const value = ref[2] ?? ref[3];
+      const targets = ref[1] === 'background' ? [value] : value.split(',');
+      for (const part of targets) {
+        const target = /^#?([A-Za-z0-9_-]+)$/.exec(part.trim());
+        if (target) (ref[1] === 'background' ? block.backgrounds : block.links).add(target[1]);
+      }
+    }
   }
   block.hidden = block.frames.length > 0 && allHidden;
 }

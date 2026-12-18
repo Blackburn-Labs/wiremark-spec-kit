@@ -120,7 +120,10 @@ Rules:
   the spec.
 - Wire every navigation the spec describes with `to=#<id>` to the target
   screen's frame. Links drive the flow charts and the checks, so a missing
-  link is a missing arrow.
+  link is a missing arrow. When the spec describes several outcomes for one
+  action, use a comma-separated list such as `to=#members,#admins` (CLI 0.3.0+).
+  Each destination gets a flow arrow; clicking the action follows the first
+  target. Describe any routing conditions in the spec prose.
 - Choose the preset per screen when the config says `auto`: `mobile` for
   phone-first flows, no preset (desktop) for dashboards and admin tools.
 - Stay low fidelity: structure, labels and actions, using the spec's own

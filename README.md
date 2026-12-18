@@ -50,7 +50,9 @@ nothing, and check stays silent.
 
 Requires Spec Kit 1.0+ and, for validation and previews, Node.js 18+ (the
 wiremark CLI runs through `npx`, or install it with
-`npm install -g @wiremark/cli`).
+`npm install -g @wiremark/cli`). Use CLI 0.3.0+ for branching navigation and
+nested `TableCell` content. This extension does not bundle Core or CLI; update
+an older global CLI with `npm install -g @wiremark/cli@latest`.
 
 Latest release:
 
@@ -58,10 +60,10 @@ Latest release:
 specify extension add --from https://github.com/Blackburn-Labs/wiremark-spec-kit/releases/latest/download/wiremark-spec-kit.zip
 ```
 
-A specific version (replace `v0.1.0`):
+A specific version (replace `v0.1.1`):
 
 ```bash
-specify extension add --from https://github.com/Blackburn-Labs/wiremark-spec-kit/releases/download/v0.1.0/wiremark-spec-kit.zip
+specify extension add --from https://github.com/Blackburn-Labs/wiremark-spec-kit/releases/download/v0.1.1/wiremark-spec-kit.zip
 ```
 
 To upgrade, run the latest-release command again with `--force`.
@@ -107,6 +109,12 @@ and appears in every flow that links to it. Previews of screens that were
 renamed or removed are deleted on the next render; other files in the folder
 are left alone.
 
+An action can branch to several screens with `to=#members,#admins` (or the
+`href=` alias). Every target is included when pulling shared screens into a
+flow, and every target must exist. Bare targets such as `to=members,admins`
+also work. Flow arrows show all destinations; clicking an action follows the
+first one. Routing conditions belong in the spec prose.
+
 ## Hooks
 
 All three run automatically. To turn one off, set `enabled: false` on it in
@@ -142,6 +150,22 @@ in pull requests, or add the folder to `.gitignore`.
 The same blocks work outside Spec Kit too: in the browser editor, with the
 `@wiremark/cli` command line, and through the wiremark agent skill for Claude
 Code and other coding agents. See [wiremark.dev](https://wiremark.dev).
+
+## Compatibility checks
+
+Run `node --test` for the flow-discovery regression tests. To also exercise
+validation, rendering, diagnostics, cleanup, and CLI discovery against an
+installed CLI, set `WIREMARK_TEST_CLI` to its `bin/wiremark.js` file:
+
+```bash
+WIREMARK_TEST_CLI=/path/to/node_modules/@wiremark/cli/bin/wiremark.js node --test
+```
+
+CI runs the full suite with the published CLI 0.3.0 on Node 18. The extension
+archive contains `commands/` and `scripts/`; tests remain in this repository.
+After publishing a new extension release, refresh installed extensions with
+the latest-release installation command and `--force`. Update any community
+catalog entry that pins the previous release archive.
 
 ## License
 

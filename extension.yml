@@ -3,7 +3,7 @@ schema_version: "1.0"
 extension:
   id: "wiremark"
   name: "Wiremark Wireframes"
-  version: "0.1.0"
+  version: "0.1.1"
   description: "Low-fidelity UI wireframes written as text inside spec.md: versioned in git, diffable in PRs, and read by /speckit.plan, /speckit.tasks and /speckit.implement."
   category: "docs"
   effect: "read-write"

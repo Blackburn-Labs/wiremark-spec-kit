@@ -1,0 +1,25 @@
+name: Compatibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "18"
+          package-manager-cache: false
+      - name: Install the published CLI used for compatibility checks
+        run: npm install --prefix "$RUNNER_TEMP/wiremark-cli" --no-audit --no-fund @wiremark/cli@0.3.0
+      - name: Test the declared minimum Node version
+        run: node --test
+        env:
+          WIREMARK_TEST_CLI: ${{ runner.temp }}/wiremark-cli/node_modules/@wiremark/cli/bin/wiremark.js
